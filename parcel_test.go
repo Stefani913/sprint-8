@@ -168,12 +168,9 @@ func TestGetByClient(t *testing.T) {
 		// в parcelMap лежат добавленные посылки, ключ - идентификатор посылки, значение - сама посылка
 		// убедитесь, что все посылки из storedParcels есть в parcelMap
 		// убедитесь, что значения полей полученных посылок заполнены верно
-		targetParcel := parcelMap[parcel.Number]
+		targetParcel, ok := parcelMap[parcel.Number]
 
-		assert.NotEmpty(t, targetParcel)
-		assert.Equal(t, targetParcel.Address, parcel.Address)
-		assert.Equal(t, targetParcel.Client, parcel.Client)
-		assert.Equal(t, targetParcel.CreatedAt, parcel.CreatedAt)
-		assert.Equal(t, targetParcel.Status, parcel.Status)
+		assert.True(t, ok)
+		assert.Equal(t, targetParcel, parcel)
 	}
 }
